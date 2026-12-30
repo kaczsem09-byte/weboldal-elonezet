@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ABRONCS-DIM Kft. – Budapest XI kerület | Ingyenes előnézet</title>
+<meta name="description" content="ABRONCS-DIM Kft. – a weboldal modern, mobilbarát változatának ingyenes előnézete.">
+<meta name="theme-color" content="#1f5f4a">
+</head>
+<body>
+<style>
+/* =====================================================================
+   SABLON / TEMPLATE — Budapest tradesperson one-page site
+   ---------------------------------------------------------------------
+   CSERE / SWAP: only the variables in the block below need changing
+   per lead. Everything else is shared layout.
+   ===================================================================== */
+
+:root {
+  /* ===== CSERE: SZINEK / BRAND COLORS (start) ===================== */
+  --brand: #1f5f4a;          /* main brand color (buttons, headings accents) */
+  --brand-dark: #14402f;     /* darker shade: hover, footer, sticky bar   */
+  --brand-soft: #e6f2ed;     /* very light tint: section backgrounds      */
+  --brand-contrast: #ffffff; /* text color ON the brand color             */
+  --accent: #f2b705;         /* small highlight (stars use --star)        */
+  /* ===== CSERE: SZINEK / BRAND COLORS (end) ======================= */
+
+  /* Fixed, accessible neutrals — normally leave these alone */
+  --ink: #14202e;
+  --muted: #46566a;
+  --line: #d9e1ea;
+  --bg: #ffffff;
+  --bg-alt: #f5f7fa;
+  --star: #a86b00;
+  --demo-bg: #7a1f1f;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(20, 32, 46, 0.08);
+  --max: 1080px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Reset / base ---------- */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  padding-bottom: 84px; /* room for the sticky mobile call bar */
+}
+img, svg { max-width: 100%; }
+a { color: var(--brand-dark); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2rem, 7vw, 3.2rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: #fff; padding: 10px 16px; z-index: 100;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+.section { padding: 48px 0; }
+.section--alt { background: var(--bg-alt); }
+.section--soft { background: var(--brand-soft); }
+.section__lead { color: var(--muted); max-width: 640px; margin-bottom: 24px; }
+.eyebrow {
+  display: inline-block; font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-dark);
+  margin-bottom: 8px;
+}
+
+/* ---------- Demo banner ---------- */
+.demo-banner {
+  background: var(--demo-bg); color: #fff;
+  text-align: center; font-weight: 700; font-size: 0.9rem;
+  padding: 8px 12px; letter-spacing: 0.02em;
+}
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: #fff; }
+.site-header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 64px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+.logo__mark {
+  width: 40px; height: 40px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; background: var(--brand); color: var(--brand-contrast);
+}
+.logo__mark svg { width: 24px; height: 24px; }
+.nav { display: none; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 8px 4px; }
+.nav a:hover { color: var(--brand-dark); }
+.btn.header-call { display: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 12px 22px; border-radius: 12px;
+  font-weight: 800; font-size: 1.05rem; text-decoration: none;
+  border: 2px solid transparent; cursor: pointer; font-family: inherit;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn--call { background: var(--brand); color: var(--brand-contrast); }
+.btn--call:hover { background: var(--brand-dark); }
+.btn--big { min-height: 64px; font-size: 1.3rem; padding: 14px 26px; width: 100%; border-radius: 14px; box-shadow: var(--shadow); }
+.btn--ghost { background: #fff; color: var(--brand-dark); border-color: var(--brand); }
+.btn--ghost:hover { background: var(--brand-soft); }
+.btn--light { background: #fff; color: var(--brand-dark); }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(180deg, var(--brand-soft) 0%, #fff 100%); padding: 36px 0 44px; }
+.hero__trade {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; font-weight: 700; color: var(--brand-dark); margin-bottom: 14px;
+}
+.hero__lead { font-size: 1.2rem; color: var(--ink); max-width: 560px; }
+.hero__actions { display: grid; gap: 12px; margin: 22px 0 18px; max-width: 460px; }
+.hero__note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.trust-row { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; }
+.trust-row li { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.trust-row svg { width: 20px; height: 20px; color: var(--brand); flex: none; }
+
+/* ---------- Services ---------- */
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.card__icon {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand-dark); margin-bottom: 12px;
+}
+.card__icon svg { width: 26px; height: 26px; }
+.card p { color: var(--muted); margin: 0; }
+
+/* ---------- Districts ---------- */
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li {
+  background: #fff; border: 2px solid var(--brand); color: var(--brand-dark);
+  border-radius: 999px; padding: 8px 16px; font-weight: 700;
+}
+.chips li.chips__all { background: var(--brand); color: var(--brand-contrast); }
+
+/* ---------- Reviews ---------- */
+.rating-summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.rating-summary__score { font-size: 2rem; font-weight: 800; line-height: 1; }
+.stars { color: var(--star); letter-spacing: 2px; font-size: 1.2rem; }
+.badge-sample {
+  display: inline-block; background: #fff4d6; color: #6b4300; border: 1px solid #e6c36a;
+  border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 700;
+}
+.review__meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+.review__name { font-weight: 700; color: var(--ink); }
+
+/* ---------- About ---------- */
+.about { display: grid; gap: 20px; }
+.about__facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.about__facts li {
+  background: #fff; border-left: 5px solid var(--brand); border-radius: 10px;
+  padding: 12px 16px; box-shadow: var(--shadow); font-weight: 600;
+}
+
+/* ---------- Contact ---------- */
+.contact { display: grid; gap: 24px; }
+.contact-call {
+  background: var(--brand); color: var(--brand-contrast);
+  border-radius: var(--radius); padding: 22px; 
+}
+.contact-call h3, .contact-call p { color: var(--brand-contrast); }
+.contact-call .btn--light { width: 100%; }
+.contact-call a:not(.btn) { color: var(--brand-contrast); }
+.btn--ghost { white-space: normal; text-align: center; }
+.form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.field { margin-bottom: 16px; }
+.field label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--ink);
+  padding: 12px 14px; min-height: 52px;
+  border: 2px solid #7d8b9a; border-radius: 10px; background: #fff;
+}
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--brand-soft); }
+.form__hint { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+.form .btn { width: 100%; }
+
+/* ---------- Hours ---------- */
+.hours { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.hours th, .hours td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.hours th { font-weight: 700; width: 55%; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+.hours td { font-variant-numeric: tabular-nums; }
+.hours-note {
+  margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+  background: #fff4d6; border: 1px solid #e6c36a; color: #4a2e00; font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--brand-dark); color: #fff; padding: 32px 0; }
+.site-footer a { color: #fff; }
+.site-footer__grid { display: grid; gap: 14px; }
+.site-footer p { margin: 0 0 6px; }
+.site-footer__demo { margin-top: 14px; font-size: 0.9rem; opacity: 0.9; }
+
+/* ---------- Sticky mobile call bar ---------- */
+.sticky-call {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: #fff; border-top: 1px solid var(--line);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 14px rgba(20, 32, 46, 0.12);
+}
+.sticky-call .btn { width: 100%; min-height: 58px; font-size: 1.2rem; }
+
+/* ---------- Tablet / desktop ---------- */
+@media (min-width: 640px) {
+  .hero__actions { grid-template-columns: auto auto; justify-content: start; }
+  .btn--big { width: auto; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .trust-row { grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px; }
+}
+
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .sticky-call { display: none; }
+  .nav { display: flex; gap: 18px; }
+  .btn.header-call { display: inline-flex; min-height: 46px; }
+  .section { padding: 68px 0; }
+  .hero { padding: 64px 0 72px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .about { grid-template-columns: 1.4fr 1fr; align-items: start; }
+  .contact { grid-template-columns: 1fr 1.3fr; align-items: start; }
+  .site-footer__grid { grid-template-columns: 1.5fr 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+/* ---------- Personalized preview ---------- */
+.demo-banner {
+  background: var(--bg-alt); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem; line-height: 1.4; font-weight: 500;
+  padding: 5px 12px; letter-spacing: 0; overflow-wrap: anywhere; text-wrap: balance;
+}
+.form__disabled { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.reviews-link { margin: 18px 0 0; font-weight: 700; }
+.stars--avg { position: relative; display: inline-block; color: #8a94a3; white-space: nowrap; }
+.stars__fill { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: var(--star); }
+h1, h2, .logo span { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .hero { padding: 24px 0 36px; }
+  .hero__trade { font-size: 0.9rem; }
+  .btn--big { padding: 12px 14px; font-size: 1.2rem; }
+}
+
+  </style>
+<a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
+<div class="demo-banner" role="note">Ingyenes előnézet – ABRONCS-DIM Kft. — készítette: Kacz Sém</div>
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="#top" aria-label="ABRONCS-DIM Kft. – főoldal"><span class="logo__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.7 6.3a6 6 0 0 1-7.6 7.6L7 21a2.1 2.1 0 0 1-3-3l7.1-7.1a6 6 0 0 1 7.6-7.6l-3.4 3.4 2 2 3.4-3.4z"/></svg></span><span>ABRONCS-DIM Kft.</span></a>
+<nav class="nav" aria-label="Fő navigáció">
+<a href="#szolgaltatasok">Szolgáltatások</a>
+<a href="#keruletek">Helyszín</a>
+<a href="#rolunk">Rólunk</a>
+<a href="#kapcsolat">Kapcsolat</a>
+</nav>
+<a class="btn btn--call header-call" href="tel:+3614819534"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>(06 1) 481 9534</span></a>
+</div>
+</header>
+<main id="tartalom">
+<span id="top"></span>
+<section class="hero" aria-labelledby="hero-cim">
+<div class="container">
+<p class="hero__trade">Gumiszerviz · Budapest</p>
+<h1 id="hero-cim">ABRONCS-DIM Kft.</h1>
+<p class="hero__lead">Gumiszerviz – Budapest, XI kerület. Nézze meg szolgáltatásainkat, és vegye fel velünk a kapcsolatot.</p>
+<div class="hero__actions">
+<a class="btn btn--call btn--big" href="tel:+3614819534"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Hívás: (06 1) 481 9534</span></a>
+<a class="btn btn--ghost btn--big" href="#kapcsolat">Kapcsolat</a>
+</div>
+<p class="hero__note">Hívjon telefonon, és egyeztessük a munkát és az időpontot.</p>
+<ul class="trust-row"><li><span>Gumiszerviz</span></li><li><span>Budapest, XI kerület</span></li></ul>
+</div>
+</section>
+<section class="section" id="szolgaltatasok" aria-labelledby="szolg-cim">
+<div class="container">
+<span class="eyebrow">Szolgáltatások</span>
+<h2 id="szolg-cim">Miben tudunk segíteni?</h2>
+<p class="section__lead">Az adott munkáról telefonon vagy e-mailben lehet érdeklődni.</p>
+<ul class="cards" style="list-style:none;padding:0;margin:0;">
+<li class="card"><h3>Új és használt gumiabroncsok értékesítése</h3></li>
+<li class="card"><h3>Gumiszerelés és centrírozás</h3></li>
+<li class="card"><h3>Gumijavítás</h3></li>
+<li class="card"><h3>Alufelni polírozás</h3></li>
+</ul>
+</div>
+</section>
+<section class="section section--soft" id="keruletek" aria-labelledby="ker-cim">
+<div class="container">
+<span class="eyebrow">Helyszín</span>
+<h2 id="ker-cim">Hol kereshet bennünket?</h2>
+<p class="section__lead">1117 Budapest, Budafoki út 183 (XI kerület)</p>
+<ul class="chips"><li>Budapest, XI kerület</li></ul>
+</div>
+</section>
+<section class="section section--alt" id="rolunk" aria-labelledby="rol-cim">
+<div class="container">
+<div class="about">
+<div>
+<span class="eyebrow">Rólunk</span>
+<h2 id="rol-cim">ABRONCS-DIM Kft. – röviden</h2>
+<p>ABRONCS-DIM Kft.: gumiszerviz. Vállalkozásunk címe: 1117 Budapest, Budafoki út 183 (XI kerület).</p>
+<p>Ha kérdése van, hívja a következő számot: <a href="tel:+3614819534">(06 1) 481 9534</a>.</p>
+<p><a href="https://gumikerek.hu/" target="_blank" rel="noopener noreferrer">A vállalkozás jelenlegi weboldala</a></p>
+</div>
+<ul class="about__facts">
+<li>Gumiszerviz</li>
+<li>Budapest, XI kerület</li>
+<li>ABRONCS-DIM Kft.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section" id="kapcsolat" aria-labelledby="kap-cim">
+<div class="container">
+<span class="eyebrow">Kapcsolat</span>
+<h2 id="kap-cim">Vegye fel velünk a kapcsolatot</h2>
+<div class="contact">
+<div class="contact-call">
+<h3>Telefon</h3>
+<p>Telefonon megbeszélhetjük a feladatot, és időpontot egyeztethetünk.</p>
+<a class="btn btn--light btn--big" href="tel:+3614819534"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>(06 1) 481 9534</span></a>
+<p style="margin-top:18px;margin-bottom:0;overflow-wrap:anywhere">E-mail: <a style="color:inherit" href="mailto:abroncsdim@tlt.hu">abroncsdim@tlt.hu</a></p>
+<p style="margin-top:18px;margin-bottom:0">Cím: 1117 Budapest, Budafoki út 183 (XI kerület)</p>
+</div>
+<form class="form" action="#" method="post" aria-labelledby="urlap-cim">
+            <h3 id="urlap-cim">Üzenetküldés</h3>
+            <fieldset class="form__disabled" disabled>
+              <div class="field">
+                <label for="nev">Név</label>
+                <input type="text" id="nev" name="nev" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="telefon">Telefonszám</label>
+                <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" required>
+              </div>
+              <div class="field">
+                <label for="uzenet">Miben segíthetünk?</label>
+                <textarea id="uzenet" name="uzenet" rows="4"></textarea>
+              </div>
+              <button class="btn btn--call" type="submit" disabled>Üzenetküldés</button>
+            </fieldset>
+            <p class="form__hint">Ez egy előnézet: az űrlap nem küld üzenetet. Kérjük, telefonáljon.</p>
+          </form>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container site-footer__grid">
+<div><p><strong>ABRONCS-DIM Kft.</strong></p><p>Gumiszerviz · Budapest</p></div>
+<div>
+<p>Telefon: <a href="tel:+3614819534">(06 1) 481 9534</a></p>
+<p style="overflow-wrap:anywhere">E-mail: <a style="color:inherit" href="mailto:abroncsdim@tlt.hu">abroncsdim@tlt.hu</a></p>
+</div>
+<div>
+<p><a href="#szolgaltatasok">Szolgáltatások</a></p>
+<p><a href="#keruletek">Helyszín</a></p>
+<p><a href="#kapcsolat">Kapcsolat</a></p>
+</div>
+</div>
+<div class="container">
+<p class="site-footer__demo">Ingyenes előnézet: a vállalkozás weboldalának modern, mobilbarát változatára készült javaslat. Készítette: Kacz Sém. Ez nem a vállalkozás hivatalos weboldala.</p>
+</div>
+</footer>
+<div class="sticky-call"><a class="btn btn--call" href="tel:+3614819534"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg><span>Hívás most: (06 1) 481 9534</span></a></div>
+</body>
+</html>
